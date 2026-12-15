@@ -1,39 +1,20 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 
+const LINKS = [["/", "Главная"], ["/profile", "Моя страница"], ["/settings", "Настройки"], ["/about", "О проекте"], ["/weather", "Погода"], ["/currency", "Курсы валют"]];
+
 function Header() {
-    const { theme, toggleTheme } = useTheme();
-
-    return (
-        <header className={`header theme-${theme}`}>
-            <h1>SOCIAL NETWORK</h1>
-            <p>for communicate</p>
-
-            <nav className="navigation">
-                <Link className={`nav-link theme-${theme}`} to="/">
-                    Главная
-                </Link>
-                <Link className={`nav-link theme-${theme}`} to="/profile">
-                    Моя страница
-                </Link>
-                <Link className={`nav-link theme-${theme}`} to="/settings">
-                    Настройки
-                </Link>
-                <Link className={`nav-link theme-${theme}`} to="/about">
-                    О проекте
-                </Link>
-                <Link className={`nav-link theme-${theme}`} to="/weather">
-                    Погода
-                </Link>
-                <Link className={`nav-link theme-${theme}`} to="/currency">
-                    Курсы валют
-                </Link>
-                <button className="toggle" onClick={toggleTheme}>
-                    {theme === "light" ? "🌙" : "🌞"}
-                </button>
-            </nav>
-        </header>
-    )
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <header className={`header theme-${theme}`}>
+      <div className="brand-row"><h1>Сфера</h1><p>социальная сеть для своих</p></div>
+      <nav className="navigation">
+        {LINKS.map(([to, label]) => (
+          <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => `nav-link theme-${theme}${isActive ? " active" : ""}`}>{label}</NavLink>
+        ))}
+        <button className="toggle" onClick={toggleTheme}>{theme === "light" ? "🌙" : "🌞"}</button>
+      </nav>
+    </header>
+  );
 }
-
 export default Header;

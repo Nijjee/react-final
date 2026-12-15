@@ -1,18 +1,12 @@
-import { useState } from "react";
-function Actions() {
-    const [likes, setLikes] = useState(0);
-    const [reposts, setReposts] = useState(0);
+import { usePosts } from "../context/PostsContext";
 
-    return (
-        <div className="actions">
-            <button onClick={() => setLikes(likes + 1)}>
-                &#10084;{likes}🎂
-            </button>
-            <button onClick={() => setReposts(reposts + 1)}>
-                🔁 {reposts}
-            </button>
-        </div>
-    )
+function Actions({ post }) {
+  const { likePost, repost } = usePosts();
+  return (
+    <div className="actions">
+      <button className={post.liked ? "liked" : ""} onClick={() => likePost(post.id)}>♥ {post.likes}</button>
+      <button onClick={() => repost(post.id)}>🔁 {post.reposts}</button>
+    </div>
+  );
 }
-
 export default Actions;
